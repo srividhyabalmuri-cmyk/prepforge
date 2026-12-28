@@ -1870,6 +1870,69 @@
     // =========================================================================
     // VIEW 2: COURSES & STRUCTURED LESSONS (Beginner → Intermediate → Advanced)
     // =========================================================================
+    const DSA_SYLLABUS = [
+      ['01', 'DSA Foundations', 'What is DSA, problem-solving workflow, complexity basics', 'dsa-1'],
+      ['02', 'Complexity Analysis', 'Big-O, time vs space complexity, best/average/worst case', 'dsa-1'],
+      ['03', 'Arrays', 'Traversal, insertion, deletion, prefix sums, Kadane’s algorithm', 'dsa-2'],
+      ['04', 'Strings', 'Frequency maps, anagrams, palindrome checks, string building', 'dsa-2'],
+      ['05', 'Hashing', 'Hash maps, sets, counting, two-sum and duplicate detection', 'dsa-3'],
+      ['06', 'Two Pointers', 'Opposite pointers, partitioning, sorted pair problems', 'dsa-4'],
+      ['07', 'Sliding Window', 'Fixed and variable windows, substring and subarray patterns', 'dsa-4'],
+      ['08', 'Prefix Sum & Difference Array', 'Range queries, subarray sums and fast updates', 'dsa-2'],
+      ['09', 'Linked Lists', 'Reversal, merging, cycle detection and fast/slow pointers', 'dsa-5'],
+      ['10', 'Stacks', 'LIFO, balanced brackets, monotonic stack and next greater element', 'dsa-5'],
+      ['11', 'Queues & Deques', 'BFS queues, circular queues and monotonic deque patterns', 'dsa-5'],
+      ['12', 'Recursion & Backtracking', 'Call stack, subsets, permutations, N-Queens and pruning', 'dsa-8'],
+      ['13', 'Binary Search', 'Search space, lower/upper bound and answer-based search', 'dsa-4'],
+      ['14', 'Sorting', 'Merge sort, quicksort, counting sort and custom comparators', 'dsa-9'],
+      ['15', 'Trees & BST', 'DFS, BFS, traversals, height, validation and LCA', 'dsa-6'],
+      ['16', 'Heaps & Priority Queues', 'Top-K, k-way merge, median stream and scheduling', 'dsa-9'],
+      ['17', 'Graphs', 'Adjacency lists, BFS/DFS, cycle detection and components', 'dsa-7'],
+      ['18', 'Shortest Paths & Topological Sort', 'Dijkstra, Kahn’s algorithm and dependency graphs', 'dsa-7'],
+      ['19', 'Greedy & Intervals', 'Activity selection, merging intervals and proof intuition', 'dsa-9'],
+      ['20', 'Dynamic Programming', 'State design, memoization, tabulation and optimization', 'dsa-8']
+    ];
+
+    function renderDsaSyllabus() {
+      const completed = progress.completedLessons.filter(id => id.startsWith('dsa-')).length;
+      return `
+        <section class="rounded-2xl border border-[var(--border)] bg-[var(--card)] overflow-hidden">
+          <div class="p-5 sm:p-7 border-b border-[var(--border)] bg-[var(--content)]/60 space-y-4">
+            <div class="flex flex-wrap items-start justify-between gap-4">
+              <div>
+                <p class="text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">DSA Learning Track · 20 Modules</p>
+                <h2 class="mt-1 text-xl sm:text-2xl font-bold tracking-tight text-[var(--foreground)]">Complete DSA syllabus</h2>
+                <p class="mt-1 text-sm text-[var(--muted-foreground)]">Learn in order: foundations → core patterns → trees, graphs and dynamic programming.</p>
+              </div>
+              <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] px-4 py-3 text-xs">
+                <p class="text-[var(--muted-foreground)]">DSA lesson progress</p>
+                <p class="mt-0.5 font-bold text-[var(--foreground)]">${completed}/9 lessons completed</p>
+              </div>
+            </div>
+            <div class="h-2 rounded-full bg-[var(--card)] overflow-hidden border border-[var(--border)]">
+              <div class="h-full rounded-full bg-[var(--primary)]" style="width:${Math.round((completed / 9) * 100)}%"></div>
+            </div>
+          </div>
+          <div class="p-4 sm:p-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+            ${DSA_SYLLABUS.map(([num, title, topics, lessonId], index) => {
+              const phase = index < 7 ? 'Foundation' : index < 14 ? 'Core Patterns' : 'Interview Advanced';
+              return `
+                <button onclick="openLesson('dsa', '${lessonId}')" class="text-left rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 card-interactive group">
+                  <div class="flex items-start justify-between gap-3">
+                    <span class="w-8 h-8 rounded-lg surface-primary-soft border flex items-center justify-center shrink-0 text-xs font-bold">${num}</span>
+                    <span class="text-xs text-[var(--muted-foreground)]">${phase}</span>
+                  </div>
+                  <h3 class="mt-3 text-sm font-bold text-[var(--foreground)] group-hover:text-[var(--primary)]">${title}</h3>
+                  <p class="mt-1.5 text-xs leading-relaxed text-[var(--muted-foreground)]">${topics}</p>
+                  <p class="mt-3 text-xs font-semibold text-[var(--link)]">Open lesson →</p>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        </section>
+      `;
+    }
+
     function renderCourses() {
       // If a lesson is open, render the full clean reader view
       if (state.activeLesson) {
@@ -1925,6 +1988,7 @@
 
           <!-- Structured Syllabi -->
           <div class="space-y-8">
+            ${state.courseTrack === 'dsa' ? renderDsaSyllabus() : ''}
             ${visibleTracks.map(t => {
               const filteredLessons = t.lessons.filter(l => {
                 if (state.courseLevel !== 'All' && l.level !== state.courseLevel) return false;
